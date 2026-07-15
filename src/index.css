@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-primary: oklch(0.7686 0.1647 70.08);
+  --color-on-primary: oklch(0.2077 0.0398 265.75);
+  --color-secondary: oklch(0.8369 0.1644 84.43);
+  --color-accent: oklch(0.6056 0.2189 292.72);
+  --color-background: oklch(0.2077 0.0398 265.75);
+  --color-foreground: oklch(0.9842 0.0034 247.86);
+  --color-muted: oklch(0.3065 0.0362 266.64);
+  --color-border: oklch(0.3717 0.0392 257.29);
+  --color-destructive: oklch(0.6368 0.2078 25.33);
+  --color-ring: oklch(0.7686 0.1647 70.08);
+
+  /* Success / warning custom colors */
+  --color-success: oklch(0.627 0.194 149.21);
+  --color-warning: oklch(0.7686 0.1647 70.08);
+
+  /* Glass / surface overlays */
+  --color-glass: oklch(1 0 0 / 0.05);
+  --color-glass-hover: oklch(1 0 0 / 0.1);
+  --color-glass-border: oklch(1 0 0 / 0.08);
+}
+
+/* ====== Base Styles ====== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ====== Scrollbar ====== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border);
+}
+
+/* ====== Glass utilities ====== */
+@utility glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+}
+
+@utility glass-hover {
+  background: var(--color-glass-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+}
+
+/* ====== Animation keyframes ====== */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 oklch(0.7686 0.1647 70.08 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px oklch(0.7686 0.1647 70.08 / 0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== Skeleton loading ====== */
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 25%,
+    var(--color-glass) 50%,
+    var(--color-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* ====== Reduced motion ====== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
